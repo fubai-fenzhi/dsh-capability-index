@@ -1,0 +1,3 @@
+- insert:
+    - id: capability-index
+      name: dsh-capability-index
