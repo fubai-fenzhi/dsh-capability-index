@@ -1,6 +1,23 @@
 # dsh-capability-index
 
-给 DSH 的「能力索引」：一个工具 + 一个按需技能，列出当前 profile 里已安装的 **工具** 和 **技能**（按插件套分组），帮助 agent 跨套发现「用哪套」。
+> **DSH 能力索引**：一个工具 + 一个按需技能，按插件套列出当前 profile 已安装的工具和技能，帮 agent 跨套发现「用哪套」。
+
+## 实测数据（我们自己维护的 5 个套件）
+
+| 指标 | 数值 |
+|---|---|
+| 插件套件 | **5** 个（procedures / whale-console / publish-helper / bilibili-upload / capability-index） |
+| 工具 | `publish_*` **17** 个、`bili_*` **3** 个、`procedures` **1** 个、`capability_index` **1** 个 |
+| 按需技能 | **3** 个（publish-release / bilibili-upload / capability-index） |
+| 索引常驻成本 | 约 **120 token/轮** |
+| 技能加载 | 命中约 **600 token/次**，不命中 **0** |
+| 经验卡实测 | 单次命中省 **86.5%**（整库 6,491 → 一行指针 879 token） |
+| 常驻钩子 | 约 **440 token/轮**（经验卡） |
+| npm | **5** 个包已发布（capability-index 审批中） |
+| 市场 | imsai **4/4 已合并**；awesome **3 条已收录** + 2 PR 在审 |
+| 视频演示 | `BV11f1JzYEyo`（B 站已上线） |
+
+**对比**：把流程写进常驻提示约 900–1500 token/轮；「插件 + 技能」模式约 **300–900**，**省 40–70%**。
 
 ## 工具
 
