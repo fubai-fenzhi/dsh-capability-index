@@ -1,8 +1,8 @@
 {
   "name": "dsh-capability-index",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
-  "description": "Capability index for DSH: one tool plus one on-demand skill that lists installed plugin tools and skills by suite. Measured on a 5-suite ecosystem (17 publish tools, 3 Bilibili tools, 1 procedure tool, 1 index tool, 3 on-demand skills): the index costs about 120 resident tokens per turn while workflows load on demand (~600 tokens per hit); the experience-card suite cuts per-hit context by 86.5% (6,491 → 879 tokens). 5 npm packages, 4/4 catalog PRs merged on imsai, video demo live on Bilibili.",
+  "description": "给 DSH 用户查清已装插件有哪些工具和技能，按套件选型、不再重复造轮子。",
   "license": "MIT",
   "author": "fubai-fenzhi",
   "homepage": "https://github.com/fubai-fenzhi/dsh-capability-index#readme",
