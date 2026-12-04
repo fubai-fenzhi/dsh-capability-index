@@ -1,5 +1,9 @@
 # dsh-capability-index
 
+> **Need it set up / customized?** → DM **腐败-分子** on Bilibili: [space.bilibili.com/317009749](https://space.bilibili.com/317009749)
+> **要装 / 要定制？** → B站私信「腐败-分子」：[space.bilibili.com/317009749](https://space.bilibili.com/317009749)
+
+
 > **DSH 能力索引**：一个工具 + 一个按需技能，按插件套列出当前 profile 已安装的工具和技能，帮 agent 跨套发现「用哪套」。
 
 ## 实测数据（我们自己维护的 5 个套件）
