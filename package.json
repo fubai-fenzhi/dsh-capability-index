@@ -1,6 +1,6 @@
 {
   "name": "dsh-capability-index",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "type": "module",
   "description": "给 DSH 用户查清已装插件有哪些工具和技能，按套件选型、不再重复造轮子。",
   "license": "MIT",
@@ -24,6 +24,9 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "scripts": {
+    "test": "node test/build.test.mjs && node test/inject.test.mjs"
   },
   "exports": {
     ".": "./index.js"
