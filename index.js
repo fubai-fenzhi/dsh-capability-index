@@ -2,7 +2,7 @@ import { buildCapabilityIndex } from './lib/build.mjs';
 import { SKILL_REGISTRATION } from './lib/skill.mjs';
 
 export const name = 'dsh-capability-index';
-export const inject = ['tools'];
+export const inject = ['tools', 'workingDirectory'];
 
 const textOutput = {
   schema: {
@@ -29,7 +29,7 @@ export function apply(ctx) {
       maxTools: { type: 'integer', description: 'Maximum tools listed (default 120).' },
     }, []),
     output: textOutput,
-    async execute(args) {
+    async execute(args, exec) {
       let tools = [];
       try {
         tools = ctx.tools.definitions().map((definition) => ({
@@ -42,7 +42,19 @@ export function apply(ctx) {
       let skills = [];
       try {
         const registry = ctx.get('skills');
-        if (registry) skills = await registry.list({});
+        if (registry) {
+          // The session catalog is scoped to the calling agent and its working
+          // directory. Listing without them only returns runtime (plugin)
+          // skills, so user/project skills such as `xiaping` were invisible.
+          const agent = exec?.agent;
+          let cwd;
+          try {
+            cwd = agent && ctx.workingDirectory ? await ctx.workingDirectory.ensure(agent, exec?.signal) : process.cwd();
+          } catch {
+            cwd = process.cwd();
+          }
+          skills = await registry.list({ cwd, signal: exec?.signal, scope: agent });
+        }
       } catch {
         skills = [];
       }
