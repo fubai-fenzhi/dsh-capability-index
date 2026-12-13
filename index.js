@@ -32,7 +32,20 @@ export function apply(ctx) {
     async execute(args, exec) {
       let tools = [];
       try {
-        tools = ctx.tools.definitions().map((definition) => ({
+        // DSH 0.3 (Native/PTC registries) exposes getAll(scope); DSH 0.2
+        // exposes definitions(). Prefer getAll, fall back to definitions for the
+        // old runtime. Pass the calling agent as scope so scoped tools resolve.
+        const readTools = () => {
+          if (typeof ctx.tools.getAll === 'function') {
+            try {
+              return ctx.tools.getAll(exec?.agent);
+            } catch (error) {
+              if (typeof ctx.tools.definitions !== 'function') throw error;
+            }
+          }
+          return typeof ctx.tools.definitions === 'function' ? ctx.tools.definitions() : [];
+        };
+        tools = (readTools() || []).map((definition) => ({
           name: definition.name,
           description: definition.description ?? '',
         }));
