@@ -3,15 +3,17 @@ import test from 'node:test';
 
 import { apply } from '../index.js';
 
-function makeCtx({ skills, workingDirectory }) {
+function makeCtx({ skills, workingDirectory, toolApi }) {
   const registered = [];
+  const tools = {
+    register: (tool) => registered.push(tool),
+    definitions: () => [],
+    ...(toolApi || {}),
+  };
   return {
     registered,
     workingDirectory,
-    tools: {
-      register: (tool) => registered.push(tool),
-      definitions: () => [],
-    },
+    tools,
     get: (name) => (name === 'skills' ? skills : name === 'workingDirectory' ? workingDirectory : undefined),
     effect: (callback) => callback(),
   };
@@ -63,4 +65,38 @@ test('capability_index still works when the skills registry is unavailable', asy
   const tool = ctx.registered.find((item) => item.name === 'capability_index');
   const result = await tool.execute({}, { agent: { id: 'a' } });
   assert.match(result.text, /SKILLS \(0\)/);
+});
+
+test('0.3 registry: uses getAll(scope) when present', async () => {
+  const calls = [];
+  const agent = { id: 'agent-7' };
+  const ctx = makeCtx({
+    toolApi: {
+      getAll: (scope) => (calls.push(scope), [
+        { name: 'bili_upload', description: 'upload a video' },
+        { name: 'publish_npm', description: 'publish to npm' },
+      ]),
+    },
+  });
+  apply(ctx);
+  const tool = ctx.registered.find((item) => item.name === 'capability_index');
+  const result = await tool.execute({}, { agent });
+  assert.equal(calls[0], agent);
+  assert.match(result.text, /TOOLS \(2\)/);
+  assert.match(result.text, /bili_upload/);
+  assert.match(result.text, /publish_npm/);
+});
+
+test('0.2 registry: falls back to definitions() when getAll() is absent', async () => {
+  const ctx = makeCtx({
+    toolApi: {
+      getAll: undefined,
+      definitions: () => [{ name: 'read_file', description: 'read a file' }],
+    },
+  });
+  apply(ctx);
+  const tool = ctx.registered.find((item) => item.name === 'capability_index');
+  const result = await tool.execute({}, {});
+  assert.match(result.text, /TOOLS \(1\)/);
+  assert.match(result.text, /read_file/);
 });
