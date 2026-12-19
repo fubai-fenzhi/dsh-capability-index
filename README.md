@@ -2,6 +2,17 @@
 
 > **DSH 能力索引**：一个工具 + 一个按需技能，按插件套列出当前 profile 已安装的工具和技能，帮 agent 跨套发现「用哪套」。
 
+## 安装
+
+- CLI：`dsh plugin --profile web add dsh-capability-index`
+- 或 DSH 桌面 → 插件管理里搜 `dsh-capability-index`
+
+## 收录声明
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
+
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库并展示其插件信息。
+
 ## 最近更新
 
 - **0.1.4** · 2026-12-13 · 工具注册表双兼容：DSH 0.3 用 `ctx.tools.getAll()`，DSH 0.2 回退 `ctx.tools.definitions()`；其余行为不变。
